@@ -1,0 +1,176 @@
+# Hermes Web Studio — machine-readable catalog.
+# Source of truth for installer, validator, profiles, and routing.
+version: "2.0.0"
+name: hermes-web-studio
+title: Hermes Web Studio
+identity: Agentic Web Development Framework for websites
+license: MIT
+homepage: https://github.com/mimifreitas201-hub/Hermes-Web-Studio
+
+compatibility:
+  hermes: supported
+  claude-code: planned
+  codex: planned
+  opencode: planned
+  gemini-cli: planned
+
+default_stack:
+  framework: nextjs-app-router
+  language: typescript
+  styling: tailwindcss
+  deploy: vercel
+
+# Agents coordinate. Skills execute.
+agents:
+  - id: web-studio-supervisor
+    file: agents/web-studio-supervisor.md
+    role: orchestrator
+    skills: [web-studio-supervisor]
+  - id: frontend-architect
+    file: agents/frontend-architect.md
+    role: specialist
+    skills: [website-planner, template-selector, website-builder]
+  - id: visual-director
+    file: agents/visual-director.md
+    role: specialist
+    skills: [frontend-designer, ui-critic, copywriter]
+  - id: web-builder
+    file: agents/web-builder.md
+    role: specialist
+    skills: [website-builder, landing-page-builder, lead-capture, responsive-fixer]
+  - id: qa-engineer
+    file: agents/qa-engineer.md
+    role: specialist
+    skills: [browser-tester, ui-critic, accessibility-auditor, seo-auditor, performance-optimizer]
+  - id: deployment-engineer
+    file: agents/deployment-engineer.md
+    role: specialist
+    skills: [deploy-preparer, performance-optimizer]
+
+skills:
+  - web-studio-supervisor
+  - website-planner
+  - frontend-designer
+  - template-selector
+  - landing-page-builder
+  - website-builder
+  - lead-capture
+  - ui-critic
+  - responsive-fixer
+  - accessibility-auditor
+  - seo-auditor
+  - browser-tester
+  - performance-optimizer
+  - copywriter
+  - deploy-preparer
+
+commands:
+  - id: build-site
+    file: commands/build-site.md
+    workflow: new-website
+  - id: build-landing
+    file: commands/build-landing.md
+    workflow: landing-page
+  - id: redesign
+    file: commands/redesign.md
+    workflow: redesign
+  - id: audit
+    file: commands/audit.md
+    workflow: full-audit
+  - id: critique
+    file: commands/critique.md
+    workflow: visual-polish
+  - id: polish
+    file: commands/polish.md
+    workflow: visual-polish
+  - id: fix-responsive
+    file: commands/fix-responsive.md
+    workflow: bug-fix
+  - id: test-browser
+    file: commands/test-browser.md
+    workflow: bug-fix
+  - id: seo
+    file: commands/seo.md
+    workflow: full-audit
+  - id: accessibility
+    file: commands/accessibility.md
+    workflow: full-audit
+  - id: optimize
+    file: commands/optimize.md
+    workflow: full-audit
+  - id: deploy-check
+    file: commands/deploy-check.md
+    workflow: pre-deployment
+
+workflows:
+  - new-website
+  - landing-page
+  - redesign
+  - visual-polish
+  - bug-fix
+  - frontend-refactor
+  - full-audit
+  - pre-deployment
+
+rules:
+  - general
+  - react
+  - nextjs
+  - typescript
+  - tailwind
+  - ui
+  - accessibility
+  - seo
+  - security
+  - publishing
+
+profiles:
+  core:
+    description: Plan, design, build, and browser-test a site.
+    skills:
+      - web-studio-supervisor
+      - website-planner
+      - frontend-designer
+      - website-builder
+      - browser-tester
+  design:
+    description: Visual identity, copy, critique, and templates.
+    skills:
+      - frontend-designer
+      - template-selector
+      - copywriter
+      - ui-critic
+      - lead-capture
+  development:
+    description: Implementation, landing pages, lead capture, responsive fixes.
+    skills:
+      - website-builder
+      - landing-page-builder
+      - lead-capture
+      - responsive-fixer
+      - browser-tester
+  audit:
+    description: Visual, responsive, a11y, SEO, performance, browser QA.
+    skills:
+      - ui-critic
+      - responsive-fixer
+      - seo-auditor
+      - accessibility-auditor
+      - performance-optimizer
+      - browser-tester
+  full:
+    description: Entire Hermes Web Studio toolkit.
+    skills: all
+
+quality_axes:
+  - code
+  - functional
+  - visual
+
+never:
+  - treat-build-as-done
+  - publish-without-permission
+  - commit-secrets
+  - connect-pixel-whatsapp-crm-git-without-permission
+  - generic-ai-copy
+  - generic-ai-visuals
