@@ -7,7 +7,7 @@ license: MIT
 metadata:
   hermes:
     tags: [design, design-system, typography, color, components, visual-direction, ui-design]
-    related_skills: [website-planner, template-selector, website-builder, ui-critic, popular-web-designs]
+    related_skills: [website-planner, template-selector, website-builder, ui-critic]
 ---
 
 # Frontend Designer

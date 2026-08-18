@@ -1,18 +1,33 @@
 ---
 name: web-studio-supervisor
 description: Use when orchestrating a complete website project. This skill coordinates all other web-studio skills to plan, design, build, test, and deploy production-ready websites with AI agents.
-version: 1.0.0
+version: 2.0.0
 author: Hermes Web Studio
 license: MIT
 metadata:
   hermes:
     tags: [web-development, orchestration, supervisor, ai-agents, website-builder]
-    related_skills: [website-planner, frontend-designer, template-selector, landing-page-builder, website-builder, ui-critic, responsive-fixer, accessibility-auditor, seo-auditor, browser-tester, performance-optimizer, copywriter, deploy-preparer]
+    related_skills: [website-planner, frontend-designer, template-selector, landing-page-builder, website-builder, lead-capture, ui-critic, responsive-fixer, accessibility-auditor, seo-auditor, browser-tester, performance-optimizer, copywriter, deploy-preparer]
 ---
 
 # Web Studio Supervisor
 
 The Web Studio Supervisor is the master orchestrator for building complete websites with AI agents. It understands the user's request, breaks it into phases, and delegates to specialized skills in the correct order.
+
+## Framework (v2)
+
+This skill is the entry to the **Hermes Web Studio** system, not a lone prompt.
+
+1. Load `rules/general.md` and `rules/publishing.md`.
+2. Load `quality/definition-of-done.md` and `quality/visual-quality-loop.md`.
+3. Seed or read the consumer project's `.web-studio/` (`context/templates/`).
+4. Read `.web-studio/decisions.md` before reversing a choice.
+5. Pick a **command / workflow** from `framework.yaml`. Do not run every skill.
+6. Agents coordinate (`agents/`). Skills execute (`skills/`).
+7. After UI edits run `hooks/after-ui-change.md`. Never treat `npm run build` as visual proof.
+8. Do not publish, push to a client remote, or wire Pixel / WhatsApp API / CRM unless the user said so.
+
+Suggested start: `/build-site`, `/build-landing`, `/audit`, `/critique`, `/deploy-check`.
 
 ## When to Use
 

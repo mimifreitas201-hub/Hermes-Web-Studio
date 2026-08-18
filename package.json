@@ -1,0 +1,11 @@
+{
+  "name": "hermes-web-studio",
+  "private": true,
+  "description": "Agentic web development framework — skills, agents, workflows, and templates for AI coding agents.",
+  "scripts": {
+    "validate": "python scripts/validate.py",
+    "test": "python -m unittest discover -s tests -v",
+    "install-skills": "python scripts/install.py",
+    "uninstall-skills": "python scripts/uninstall.py"
+  }
+}
